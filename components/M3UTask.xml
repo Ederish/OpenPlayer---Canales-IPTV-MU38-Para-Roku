@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="M3UTask" extends="Task">
+    <interface>
+        <field id="url" type="string" />
+        <field id="resultado" type="array" />
+        <field id="error" type="string" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/M3UTask.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils.brs" />
+</component>

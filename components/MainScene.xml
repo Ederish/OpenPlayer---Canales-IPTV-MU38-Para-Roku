@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <script type="text/brightscript" uri="pkg:/source/utils.brs" />
+    <children>
+        <Poster uri="pkg:/images/fondo.jpg" width="1280" height="720" />
+        <Poster id="nubes" uri="pkg:/images/nubes.png" width="2560" height="260" translation="[0, 40]" />
+        <Animation id="animNubes" duration="140" repeat="true" easeFunction="linear">
+            <Vector2DFieldInterpolator key="[0.0, 1.0]" keyValue="[[0, 40], [-1280, 40]]" fieldToInterp="nubes.translation" />
+        </Animation>
+
+        <Rectangle color="0x0E0B1ECC" width="324" height="500" translation="[28, 118]" />
+        <Rectangle color="0x0E0B1ECC" width="464" height="500" translation="[348, 110]" />
+        <Rectangle color="0x0E0B1ECC" width="444" height="470" translation="[808, 108]" />
+        <Rectangle color="0x0E0B1EAA" width="1280" height="62" translation="[0, 644]" />
+
+        <Label id="titulo" text="OpenPlayer" translation="[40, 26]"
+               width="400" height="50" color="0xFF8800FF" font="font:LargeBoldSystemFont" />
+        <Label id="subtitulo" text="Reproductor de medios para Roku" translation="[40, 74]"
+               width="740" height="30" color="0xF2D6E0FF" />
+
+        <Group id="buscador" focusable="true" translation="[820, 28]">
+            <Rectangle id="buscadorBorde" color="0x555555FF" width="420" height="54" />
+            <Rectangle id="buscadorFondo" color="0x1A1530EE" width="414" height="48" translation="[3, 3]" />
+            <Label id="buscadorTexto" text="Buscar canal..." translation="[18, 12]" width="384" height="30"
+                   color="0xCCCCCCFF" />
+        </Group>
+
+        <LabelList id="menu" translation="[40, 130]" itemSize="[300, 48]" numRows="10"
+                   vertFocusAnimationStyle="floatingFocus" />
+        <Label id="encabezadoLista" translation="[360, 120]" width="440" height="30"
+               color="0xFF8800FF" visible="false" />
+        <LabelList id="lista" translation="[360, 160]" itemSize="[440, 48]" numRows="9"
+                   vertFocusAnimationStyle="floatingFocus" visible="false" />
+
+        <Label id="estado" translation="[40, 655]" width="1200" height="40"
+               color="0xCCCCCCFF" />
+
+        <Rectangle id="previewFondo" color="0x000000FF" width="420" height="236" translation="[820, 120]" />
+        <Video id="video" visible="false" width="1280" height="720" />
+
+        <Group id="previewGrupo">
+            <Label id="previewIcono" text="RADIO" translation="[820, 208]" width="420" height="60"
+                   horizAlign="center" color="0xFF8800FF" font="font:LargeBoldSystemFont" visible="false" />
+            <Poster id="previewLogo" translation="[950, 158]" width="160" height="160"
+                    loadDisplayMode="scaleToFit" visible="false" />
+            <Label id="previewNombre" translation="[820, 366]" width="420" height="34" color="0xFFFFFFFF"
+                   text="Sin reproduccion" />
+            <Label id="previewEstado" translation="[820, 400]" width="420" height="30" color="0xAAAAAAFF" />
+            <Label translation="[820, 446]" width="420" height="120" color="0x777777FF" wrap="true"
+                   text="OK sobre el canal que suena: pantalla completa. Play: pantalla completa directa. Arriba en el tope de una lista o Derecha: buscar." />
+        </Group>
+
+        <Group id="radioGrupo" visible="false">
+            <Rectangle color="0x101010FF" width="1280" height="720" />
+            <Rectangle color="0x2A2A2AFF" width="320" height="320" translation="[480, 110]" />
+            <Label id="radioIcono" text="RADIO" translation="[480, 240]" width="320" height="60"
+                   horizAlign="center" color="0xFF8800FF" font="font:LargeBoldSystemFont" />
+            <Poster id="radioLogo" translation="[490, 120]" width="300" height="300"
+                    loadDisplayMode="scaleToFit" visible="false" />
+            <Label id="radioNombre" translation="[140, 460]" width="1000" height="50"
+                   horizAlign="center" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+            <Label id="radioEstado" translation="[140, 520]" width="1000" height="40"
+                   horizAlign="center" color="0xAAAAAAFF" font="font:MediumSystemFont" />
+            <Label text="Arriba/Abajo: cambiar   |   * favoritos   |   Atras: volver" translation="[140, 650]" width="1000" height="30"
+                   horizAlign="center" color="0x777777FF" />
+        </Group>
+
+        <Group id="avisoGrupo" visible="false" translation="[40, 590]">
+            <Rectangle color="0x000000CC" width="1200" height="50" />
+            <Label id="aviso" translation="[20, 8]" width="1160" height="34" color="0xFFFFFFFF" />
+        </Group>
+        <Timer id="avisoTimer" duration="3" repeat="false" />
+        <Timer id="zapTimer" duration="0.8" repeat="false" />
+    </children>
+</component>
